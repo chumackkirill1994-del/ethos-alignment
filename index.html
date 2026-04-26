@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETHOS — Alignment Infrastructure for AGI | Research Initiative</title>
+  <meta name="description" content="ETHOS explores a coordination layer between humanity and advanced AI systems." />
+  <meta property="og:title" content="ETHOS — Alignment Infrastructure for AGI" />
+  <meta property="og:description" content="ETHOS explores how collective human values can become infrastructure for advanced intelligence systems." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "ETHOS",
+        "description": "Independent Alignment Research Initiative",
+        "url": "https://ethos-alignment.github.io",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "ETHOScontact@yandex.ru",
+          "contactType": "general"
+        }
+      },
+      {
+        "@type": "ResearchProject",
+        "name": "ETHOS Alignment Infrastructure Initiative",
+        "description": "Exploring how collective human values can become infrastructure for advanced intelligence systems.",
+        "founder": {
+          "@type": "Person",
+          "name": "Kirill Chumak",
+          "jobTitle": "Founder, ETHOS"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    img { max-width: 100%; display: block; }
+
+    :root {
+      --bg:       #07090F;
+      --surface:  #0C0F1A;
+      --surface2: #101422;
+      --blue:     #3B82F6;
+      --blue-dim: rgba(59,130,246,0.12);
+      --blue-line:rgba(59,130,246,0.18);
+      --mint:     #9AF2D2;
+      --txt:      #E6EAF2;
+      --txt2:     #9CA3AF;
+      --bdr:      rgba(255,255,255,0.07);
+      --bdr-blue: rgba(59,130,246,0.22);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── UTILITY ─── */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+    .tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--blue); font-weight: 500; margin-bottom: 1.5rem;
+    }
+    .tag::before { content: ''; width: 18px; height: 1px; background: var(--blue); flex-shrink: 0; }
+    .section-title { font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 600; line-height: 1.15; margin-bottom: 1rem; }
+    .section-body { font-size: 1rem; color: var(--txt2); line-height: 1.8; max-width: 580px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--bdr);
+      background: rgba(7,9,15,0.92);
+      backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .9rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      text-decoration: none; color: var(--txt);
+    }
+    .nav-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--blue); box-shadow: 0 0 8px var(--blue);
+      animation: pulse-dot 3s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .8rem; color: var(--txt2); text-decoration: none; transition: color .2s; letter-spacing: .03em; }
+    .nav-links a:hover { color: var(--txt); }
+
+    .nav-cta {
+      font-size: .75rem; font-weight: 500; letter-spacing: .08em;
+      color: var(--blue); border: 1px solid var(--bdr-blue);
+      padding: .45rem 1.1rem; text-decoration: none;
+      transition: all .2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--blue-dim); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 7rem 2rem 5rem; position: relative; overflow: hidden;
+    }
+    .hero-canvas { position: absolute; inset: 0; pointer-events: none; }
+
+    .hero-inner {
+      max-width: 1080px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 220px; gap: 4rem; align-items: center;
+    }
+
+    .hero-status {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--txt2); margin-bottom: 2.5rem;
+    }
+    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 6px var(--mint); animation: pulse-dot 2s infinite; }
+
+    h1.hero-h {
+      font-size: clamp(2.4rem,5vw,3.8rem);
+      font-weight: 600; line-height: 1.08;
+      letter-spacing: -.025em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fu .8s .2s forwards;
+    }
+    h1.hero-h em { font-style: normal; color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--txt2); max-width: 560px;
+      line-height: 1.75; margin-bottom: 2.5rem;
+      opacity: 0; animation: fu .8s .4s forwards;
+    }
+
+    .hero-buttons {
+      display: flex; gap: .75rem; flex-wrap: wrap;
+      opacity: 0; animation: fu .8s .6s forwards;
+    }
+    .btn-primary {
+      font-size: .8rem; font-weight: 500; letter-spacing: .05em;
+      background: var(--blue); color: #fff; padding: .75rem 1.6rem;
+      border: none; cursor: pointer; text-decoration: none;
+      display: inline-block; transition: background .2s; min-height: 48px;
+      display: inline-flex; align-items: center;
+    }
+    .btn-primary:hover { background: #5b99f7; }
+    .btn-secondary {
+      font-size: .8rem; font-weight: 400; letter-spacing: .05em;
+      color: var(--txt2); padding: .75rem 1.4rem;
+      border: 1px solid var(--bdr); cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center;
+      background: none; transition: all .2s; min-height: 48px;
+    }
+    .btn-secondary:hover { border-color: var(--bdr-blue); color: var(--txt); }
+
+    .hero-founder {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      opacity: 0; animation: fu .9s .8s forwards;
+    }
+    .founder-photo-wrap { position: relative; width: 160px; }
+    .founder-photo-wrap img {
+      width: 100%; aspect-ratio: 1; object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%) contrast(1.06);
+    }
+    .founder-photo-frame {
+      position: absolute; inset: -6px;
+      border: 1px solid var(--bdr-blue); pointer-events: none;
+    }
+    .founder-photo-frame::before {
+      content: ''; position: absolute; top: -1px; left: -1px;
+      width: 14px; height: 14px;
+      border-top: 2px solid var(--blue); border-left: 2px solid var(--blue);
+    }
+    .founder-photo-frame::after {
+      content: ''; position: absolute; bottom: -1px; right: -1px;
+      width: 14px; height: 14px;
+      border-bottom: 2px solid var(--blue); border-right: 2px solid var(--blue);
+    }
+    .founder-caption { text-align: center; }
+    .founder-name { font-size: .82rem; font-weight: 500; color: var(--txt); margin-bottom: .2rem; }
+    .founder-role { font-size: .7rem; color: var(--txt2); line-height: 1.5; }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr);
+      overflow: hidden; padding: .7rem 0; background: var(--surface);
+    }
+    .marquee-track { display: flex; gap: 2.5rem; animation: mq 40s linear infinite; width: max-content; }
+    .marquee-item { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--txt2); white-space: nowrap; opacity: .6; }
+    .marquee-sep { color: var(--blue); opacity: .4; }
+    @keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ─── SECTIONS BASE ─── */
+    section { padding: 7rem 2rem; }
+    .problem { background: var(--surface); }
+    .why { background: var(--bg); }
+    .architecture { background: var(--surface2); }
+    .begins { background: var(--bg); }
+    .research { background: var(--surface); }
+    .who { background: var(--bg); }
+    .final-stmt { background: var(--surface2); }
+    .contact-section { background: var(--bg); }
+
+    /* ─── PROBLEM SECTION ─── */
+    .problem-header { margin-bottom: 3.5rem; }
+    .problem-header .section-title { max-width: 620px; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--bdr); }
+    .card {
+      background: var(--surface); padding: 2rem 1.75rem;
+      border-top: 2px solid transparent; transition: border-color .3s;
+    }
+    .card:hover { border-color: var(--blue); }
+    .card-num { font-size: .65rem; letter-spacing: .2em; color: var(--blue); display: block; margin-bottom: 1.25rem; font-weight: 500; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; line-height: 1.3; }
+    .card p { font-size: .875rem; color: var(--txt2); line-height: 1.7; }
+
+    /* ─── WHY SECTION ─── */
+    .why-items { display: flex; flex-direction: column; gap: 1.75rem; max-width: 680px; margin-top: 3rem; }
+    .why-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .why-item-num { font-size: .65rem; letter-spacing: .2em; color: var(--blue); font-weight: 500; padding-top: .2rem; flex-shrink: 0; min-width: 28px; }
+    .why-item-text { font-size: 1rem; color: var(--txt2); line-height: 1.8; }
+    .why-item-text em { color: var(--txt); font-style: normal; font-weight: 500; }
+
+    /* ─── ARCHITECTURE ─── */
+    .arch-diagram {
+      max-width: 600px; margin: 4rem auto 0;
+      border: 1px solid var(--bdr-blue); background: var(--surface); padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .arch-node {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem; border: 1px solid var(--bdr);
+      background: var(--bg); transition: border-color .3s; cursor: default;
+    }
+    .arch-node:hover { border-color: rgba(59,130,246,.35); }
+    .arch-node.core { border-color: var(--blue); background: var(--blue-dim); }
+    .arch-icon {
+      width: 32px; height: 32px; border: 1px solid var(--bdr);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .arch-node.core .arch-icon { border-color: rgba(59,130,246,.4); }
+    .arch-icon svg { width: 14px; height: 14px; fill: none; stroke: var(--blue); stroke-width: 1.5; }
+    .arch-label { font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: var(--blue); display: block; margin-bottom: .15rem; font-weight: 500; }
+    .arch-title { font-size: .9rem; font-weight: 500; }
+    .arch-sub { font-size: .72rem; color: var(--txt2); margin-top: .1rem; }
+    .arch-badge { margin-left: auto; font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; background: var(--blue); color: #fff; padding: .18rem .5rem; flex-shrink: 0; }
+    .arch-arrow { display: flex; flex-direction: column; align-items: center; padding: .5rem 0; }
+    .arch-line { width: 1px; height: 20px; background: linear-gradient(to bottom, rgba(59,130,246,.4), rgba(59,130,246,.1)); }
+    .arch-tip { border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid rgba(59,130,246,.45); }
+    .arch-signal {
+      margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--bdr);
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--blue); display: flex; align-items: center; gap: .5rem;
+    }
+    .signal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 5px var(--mint); animation: pulse-dot 1.5s infinite; }
+
+    /* ─── BEGINS ─── */
+    .begins-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--bdr); margin-top: 3.5rem; }
+    .begins-item {
+      background: var(--bg); padding: 1.75rem;
+      display: flex; gap: .9rem; align-items: flex-start; transition: background .2s;
+    }
+    .begins-item:hover { background: var(--blue-dim); }
+    .begins-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-top: .55rem; flex-shrink: 0; box-shadow: 0 0 5px var(--blue); }
+    .begins-item h4 { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+    .begins-item p { font-size: .85rem; color: var(--txt2); line-height: 1.65; }
+
+    /* ─── RESEARCH ─── */
+    .research-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2.5rem; margin-top: 3.5rem; }
+    .research-item { border-left: 2px solid var(--bdr); padding-left: 1.5rem; transition: border-color .3s; }
+    .research-item:hover { border-color: var(--blue); }
+    .research-item h4 { font-size: .95rem; font-weight: 600; margin-bottom: .5rem; }
+    .research-item p { font-size: .85rem; color: var(--txt2); line-height: 1.7; }
+
+    /* ─── WHO ─── */
+    .who-intro { font-size: 1rem; color: var(--txt2); max-width: 600px; line-height: 1.85; margin-bottom: 2.5rem; }
+    .who-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 3rem; }
+    .who-tag {
+      font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--txt2); padding: .5rem 1rem; border: 1px solid var(--bdr);
+      cursor: default; transition: all .25s; min-height: 48px;
+      display: inline-flex; align-items: center;
+    }
+    .who-tag:hover { border-color: var(--bdr-blue); color: var(--blue); }
+
+    /* ─── FINAL STATEMENT ─── */
+    .final-inner { max-width: 760px; }
+    .final-inner .section-title { font-size: clamp(2rem,4vw,3.2rem); line-height: 1.1; margin-bottom: 2.5rem; }
+    .final-inner p { font-size: 1.05rem; color: var(--txt2); line-height: 1.85; }
+    .final-inner em { color: var(--blue); font-style: normal; }
+
+    /* ─── CONTACT ─── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: flex-start; }
+    .contact-info h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.2; }
+    .contact-info p { font-size: .95rem; color: var(--txt2); line-height: 1.8; margin-bottom: 1.5rem; }
+    .contact-email { font-size: .85rem; color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--bdr-blue); padding-bottom: .15rem; transition: border-color .2s; }
+    .contact-email:hover { border-color: var(--blue); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--blue); font-weight: 500; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--surface);
+      border: 1px solid var(--bdr);
+      color: var(--txt);
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      padding: .7rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+      -webkit-appearance: none;
+      min-height: 48px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--txt2); opacity: .6; }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--surface); }
+
+    .form-submit {
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 500;
+      letter-spacing: .08em; padding: 1rem; width: 100%;
+      transition: background .2s; min-height: 48px;
+    }
+    .form-submit:hover { background: #5b99f7; }
+    .form-note { font-size: .72rem; color: var(--txt2); text-align: center; line-height: 1.6; margin-top: .25rem; }
+
+    .form-success { display: none; padding: 2.5rem; text-align: center; border: 1px solid var(--bdr-blue); }
+    .form-success h3 { font-size: 1.1rem; font-weight: 600; color: var(--blue); margin-bottom: .75rem; }
+    .form-success p { font-size: .9rem; color: var(--txt2); line-height: 1.7; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--bdr);
+      padding: 2rem;
+    }
+    .footer-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .15em; }
+    .footer-logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    .footer-meta { font-size: .72rem; color: var(--txt2); line-height: 1.7; }
+    .footer-meta a { color: var(--blue); text-decoration: none; }
+    .footer-meta a:hover { text-decoration: underline; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fu { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .hero-status { opacity: 0; animation: fu .7s .05s forwards; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-founder { flex-direction: row; align-items: center; gap: 1.25rem; }
+      .founder-photo-wrap { width: 90px; }
+      .founder-caption { text-align: left; }
+      .nav-links { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .begins-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      section { padding: 5rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav aria-label="Main navigation">
+    <a href="/" class="nav-logo">
+      <span class="nav-dot"></span>
+      ETHOS
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Join the Conversation →</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+
+        <div class="hero-status" aria-label="Project status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Concept Initiative &nbsp;·&nbsp; Research Formation &nbsp;·&nbsp; Seeking Collaborators
+        </div>
+
+        <h1 class="hero-h" id="hero-heading">
+          Building the <em>Alignment Layer</em><br>
+          Between Humanity<br>and AGI
+        </h1>
+
+        <p class="hero-sub">
+          ETHOS explores how collective human values can become
+          infrastructure for advanced intelligence systems.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="thesis.html" class="btn-primary">Explore the Thesis →</a>
+          <a href="#architecture" class="btn-secondary">View Architecture</a>
+          <a href="#contact" class="btn-secondary">Join the Conversation</a>
+        </div>
+
+      </div>
+
+      <div class="hero-founder" aria-label="Founder information">
+        <div class="founder-photo-wrap">
+          <img
+            src="./assets/founder.jpg"
+            alt="Kirill Chumak — Founder, ETHOS"
+            width="160"
+            height="160"
+            loading="eager"
+          />
+          <div class="founder-photo-frame" aria-hidden="true"></div>
+        </div>
+        <div class="founder-caption">
+          <div class="founder-name">Kirill Chumak</div>
+          <div class="founder-role">
+            Founder, ETHOS<br>
+            Infrastructure observer<br>
+            exploring coordination for AGI.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Alignment Infrastructure</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Consensus Protocol</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">ETHOS Layer</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Human Coordination</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">AGI Safety Research</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Collective Preference Learning</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Alignment Infrastructure</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Consensus Protocol</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">ETHOS Layer</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Human Coordination</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">AGI Safety Research</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Collective Preference Learning</span><span class="marquee-sep">·</span>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 2: PROBLEM ─── -->
+  <section class="problem" id="problem" aria-labelledby="problem-heading">
+    <div class="wrap">
+
+      <div class="problem-header reveal">
+        <div class="tag">The Problem</div>
+        <h2 class="section-title" id="problem-heading">
+          AGI Progress Is Accelerating.<br>
+          Human Coordination Is Not.
+        </h2>
+      </div>
+
+      <div class="cards" role="list">
+        <article class="card reveal reveal-delay-1" role="listitem">
+          <span class="card-num">01</span>
+          <h3>Fragmented Values</h3>
+          <p>No mechanism exists to aggregate 8 billion moral frameworks into coherent signal for AI training.</p>
+        </article>
+        <article class="card reveal reveal-delay-2" role="listitem">
+          <span class="card-num">02</span>
+          <h3>Corporate Alignment Bias</h3>
+          <p>AI values today are defined by a handful of annotators and internal policies. A civilization-scale risk.</p>
+        </article>
+        <article class="card reveal reveal-delay-3" role="listitem">
+          <span class="card-num">03</span>
+          <h3>Literal Optimization Risk</h3>
+          <p>AGI optimizes stated objectives precisely. Without a living moral layer, it optimizes for the wrong thing.</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3: WHY ETHOS EXISTS ─── -->
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="tag">Why ETHOS Exists</div>
+        <h2 class="section-title" id="why-heading">The missing layer has a name.</h2>
+      </div>
+
+      <div class="why-items">
+        <div class="why-item reveal reveal-delay-1">
+          <span class="why-item-num">01</span>
+          <p class="why-item-text">
+            <em>Modern infrastructure requires coordination layers.</em>
+            Every critical system — legal, financial, communicative — emerged
+            when society recognized the need for shared coordination mechanisms.
+          </p>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <span class="why-item-num">02</span>
+          <p class="why-item-text">
+            <em>AGI development lacks a shared alignment protocol.</em>
+            It is the first civilization-scale technology being built
+            without a corresponding coordination layer.
+          </p>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <span class="why-item-num">03</span>
+          <p class="why-item-text">
+            <em>ETHOS begins exploration of this missing layer.</em>
+            Not as a product. As the recognition that this infrastructure
+            must be built before it is needed — not after.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: ARCHITECTURE ─── -->
+  <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="tag">ETHOS Architecture</div>
+        <h2 class="section-title" id="arch-heading">Not an application. A protocol layer.</h2>
+        <p class="section-body">
+          The ETHOS Layer sits between humanity and AI systems — not as a filter, but as a living reference.
+        </p>
+      </div>
+
+      <div class="arch-diagram reveal">
+
+        <div class="arch-node">
+          <div class="arch-icon">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.5"/>
+              <circle cx="2.5" cy="3.5" r="1.5"/><circle cx="13.5" cy="3.5" r="1.5"/>
+              <circle cx="2.5" cy="12.5" r="1.5"/><circle cx="13.5" cy="12.5" r="1.5"/>
+              <line x1="3.8" y1="4.6" x2="6.5" y2="7"/><line x1="12.2" y1="4.6" x2="9.5" y2="7"/>
+              <line x1="3.8" y1="11.4" x2="6.5" y2="9"/><line x1="12.2" y1="11.4" x2="9.5" y2="9"/>
+            </svg>
+          </div>
+          <div>
+            <span class="arch-label">Input</span>
+            <div class="arch-title">Human Populations</div>
+            <div class="arch-sub">Continuous ethical preference signals</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true"><div class="arch-line"></div><div class="arch-tip"></div></div>
+
+        <div class="arch-node core">
+          <div class="arch-icon">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1" y="5" width="14" height="6" rx="1"/>
+              <line x1="4" y1="8" x2="12" y2="8"/>
+              <line x1="4" y1="6.5" x2="7" y2="6.5"/>
+              <line x1="4" y1="9.5" x2="9" y2="9.5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="arch-label">ETHOS Layer</span>
+            <div class="arch-title">Consensus Engine · Value Map · ETHOS API</div>
+            <div class="arch-sub">Alignment Infrastructure Layer</div>
+          </div>
+          <div class="arch-badge">Core</div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true"><div class="arch-line"></div><div class="arch-tip"></div></div>
+
+        <div class="arch-node">
+          <div class="arch-icon">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="4" rx="1"/>
+              <rect x="2" y="9" width="12" height="4" rx="1"/>
+              <line x1="8" y1="7" x2="8" y2="9"/>
+            </svg>
+          </div>
+          <div>
+            <span class="arch-label">Integration</span>
+            <div class="arch-title">AI Training Pipelines</div>
+            <div class="arch-sub">Frontier labs · Robotics · Autonomous systems</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true"><div class="arch-line"></div><div class="arch-tip"></div></div>
+
+        <div class="arch-node">
+          <div class="arch-icon">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="5"/>
+              <path d="M8 3.5 L9.3 6.7 L12.5 7 L10.5 9.1 L11 12.5 L8 11 L5 12.5 L5.5 9.1 L3.5 7 L6.7 6.7 Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="arch-label">Output</span>
+            <div class="arch-title">Deployed AGI Systems</div>
+            <div class="arch-sub">ETHOS-Aligned · Auditable · Human-referenced</div>
+          </div>
+        </div>
+
+        <div class="arch-signal" aria-live="polite">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span id="signalText">Consensus signals initializing…</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5: HOW ETHOS BEGINS ─── -->
+  <section class="begins" id="begins" aria-labelledby="begins-heading">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="tag">How ETHOS Begins</div>
+        <h2 class="section-title" id="begins-heading">Alignment evaluation layer first.</h2>
+        <p class="section-body">
+          ETHOS starts as an alignment signal research initiative.
+          The first 12 months focus on four directions.
+        </p>
+      </div>
+
+      <div class="begins-grid">
+        <div class="begins-item reveal reveal-delay-1">
+          <div class="begins-dot" aria-hidden="true"></div>
+          <div>
+            <h4>Alignment Signal Research</h4>
+            <p>Collecting and structuring human ethical preferences as computable signal for AI training pipelines.</p>
+          </div>
+        </div>
+        <div class="begins-item reveal reveal-delay-2">
+          <div class="begins-dot" aria-hidden="true"></div>
+          <div>
+            <h4>Ethical Preference Modeling</h4>
+            <p>Developing formal models for representing moral preferences across cultures and geographies.</p>
+          </div>
+        </div>
+        <div class="begins-item reveal reveal-delay-3">
+          <div class="begins-dot" aria-hidden="true"></div>
+          <div>
+            <h4>Coordination Experiments</h4>
+            <p>Testing how diverse ethical frameworks can be aggregated into coherent, queryable alignment data.</p>
+          </div>
+        </div>
+        <div class="begins-item reveal reveal-delay-1">
+          <div class="begins-dot" aria-hidden="true"></div>
+          <div>
+            <h4>Collaborative Research Initiative</h4>
+            <p>Open-participation infrastructure for researchers, engineers, and governance thinkers to contribute.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 6: RESEARCH DIRECTIONS ─── -->
+  <section class="research" id="research" aria-labelledby="research-heading">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="tag">Research Directions</div>
+        <h2 class="section-title" id="research-heading">The science behind the Alignment Infrastructure Layer.</h2>
+      </div>
+
+      <div class="research-grid">
+        <div class="research-item reveal reveal-delay-1">
+          <h4>Collective Preference Learning</h4>
+          <p>Aggregating diverse human ethical preferences across cultural boundaries into coherent training signal.</p>
+        </div>
+        <div class="research-item reveal reveal-delay-2">
+          <h4>Alignment Metrics</h4>
+          <p>Measurable, auditable standards for quantifying how well AI systems reflect human values at deployment.</p>
+        </div>
+        <div class="research-item reveal reveal-delay-3">
+          <h4>Human Coordination Modeling</h4>
+          <p>Formal models for representing moral preferences as structured, computable signal in AI pipelines.</p>
+        </div>
+        <div class="research-item reveal reveal-delay-1">
+          <h4>Governance Simulation</h4>
+          <p>Testing how different value aggregation approaches affect AI governance outcomes at scale.</p>
+        </div>
+        <div class="research-item reveal reveal-delay-2">
+          <h4>Ethical Signal Encoding</h4>
+          <p>Developing encoding formats that make human moral preferences legible to AI training systems.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 7: WHO ETHOS IS FOR ─── -->
+  <section class="who" id="who" aria-labelledby="who-heading">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="tag">Who ETHOS Is For</div>
+        <h2 class="section-title" id="who-heading">Become an Early Collaborator.</h2>
+      </div>
+
+      <p class="who-intro reveal">
+        ETHOS is an open initiative. The alignment infrastructure layer will be built by those who
+        understand that coordination precedes capability — and that the time to build it is
+        before AGI arrives, not after.
+      </p>
+
+      <div class="who-tags reveal" role="list" aria-label="Target collaborators">
+        <span class="who-tag" role="listitem">AI Researchers</span>
+        <span class="who-tag" role="listitem">ML Engineers</span>
+        <span class="who-tag" role="listitem">Systems Thinkers</span>
+        <span class="who-tag" role="listitem">Economists</span>
+        <span class="who-tag" role="listitem">Philosophers</span>
+        <span class="who-tag" role="listitem">Governance Researchers</span>
+        <span class="who-tag" role="listitem">Designers</span>
+        <span class="who-tag" role="listitem">Builders</span>
+        <span class="who-tag" role="listitem">AI Labs</span>
+        <span class="who-tag" role="listitem">Institutions</span>
+        <span class="who-tag" role="listitem">Investors</span>
+      </div>
+
+      <div class="reveal">
+        <a href="#contact" class="btn-primary" style="min-height:48px;display:inline-flex;align-items:center;">
+          Join ETHOS Exploration →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 8: FINAL STATEMENT ─── -->
+  <section class="final-stmt" id="final" aria-labelledby="final-heading">
+    <div class="wrap">
+      <div class="final-inner">
+
+        <div class="tag reveal">The Moment</div>
+        <h2 class="section-title reveal" id="final-heading">
+          Advanced intelligence is emerging.<br>
+          Human coordination remains unresolved.
+        </h2>
+
+        <p class="reveal" style="margin-top: 1.5rem;">
+          <em>ETHOS begins exploration of a shared alignment layer.</em>
+        </p>
+
+        <p class="reveal" style="margin-top: 1rem; font-size:.95rem; color:var(--txt2); line-height:1.85; max-width:620px;">
+          AGI will transform civilization.
+          Alignment will determine its direction.
+          ETHOS builds the coordination layer.
+        </p>
+
+        <p class="reveal" style="margin-top:2.5rem; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--txt2); opacity:.5;">
+          ETHOS — Independent Alignment Research Initiative &nbsp;·&nbsp;
+          Not affiliated with any single organization &nbsp;·&nbsp;
+          Open to Collaboration
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 9: CONTACT ─── -->
+  <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <div class="tag">Contact</div>
+          <h2 id="contact-heading">Join the Conversation.</h2>
+          <p>
+            We review each submission personally.
+            If your background intersects with the alignment coordination problem,
+            we want to hear from you.
+          </p>
+          <p>
+            Direct contact:<br>
+            <a href="mailto:ETHOScontact@yandex.ru" class="contact-email">
+              ETHOScontact@yandex.ru
+            </a>
+          </p>
+          <p style="font-size:.8rem; margin-top:2rem; color:var(--txt2); opacity:.6; line-height:1.7;">
+            ETHOS — Independent Alignment Research Initiative<br>
+            Early Concept Stage · Open to Collaboration
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <!-- REPLACE action URL with your Formspree endpoint -->
+          <!-- Instructions: go to formspree.io, create account, get endpoint like https://formspree.io/f/xxxxxyyy -->
+          <form
+            class="contact-form"
+            id="contactForm"
+            action="https://formspree.io/f/xaqakkba"
+            method="POST"
+            novalidate
+          >
+            <!-- Hidden field to send to your email -->
+            <input type="hidden" name="_replyto" value="ETHOScontact@yandex.ru" />
+            <input type="hidden" name="_subject" value="ETHOS — New Collaboration Request" />
+
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text" id="name" name="name"
+                placeholder="Your name"
+                required autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email" id="email" name="email"
+                placeholder="your@email.com"
+                required autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="role">Role / Background</label>
+              <select id="role" name="role" required>
+                <option value="">Select your primary role</option>
+                <option value="AI / ML Researcher">AI / ML Researcher</option>
+                <option value="Engineer / Builder">Engineer / Builder</option>
+                <option value="Philosopher / Ethicist">Philosopher / Ethicist</option>
+                <option value="Economist">Economist</option>
+                <option value="Governance Researcher">Governance Researcher</option>
+                <option value="Investor / VC">Investor / VC</option>
+                <option value="Institution / Organization">Institution / Organization</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="why">Why ETHOS interests you</label>
+              <textarea
+                id="why" name="why"
+                placeholder="What draws you to the alignment coordination problem?"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Submit →</button>
+            <p class="form-note">Responses are reviewed personally. You will hear back within 7 days.</p>
+
+          </form>
+
+          <div class="form-success" id="formSuccess" role="alert">
+            <h3>Received.</h3>
+            <p>
+              Your submission has been recorded.<br>
+              We review each application personally and will be in touch.<br><br>
+              — ETHOS
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo-dot" aria-hidden="true"></div>
+        ETHOS
+      </div>
+      <div class="footer-meta">
+        Independent Alignment Research Initiative · Early Concept Stage · Open to Collaboration<br>
+        <a href="mailto:ETHOScontact@yandex.ru">ETHOScontact@yandex.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JAVASCRIPT ─── -->
+  <script>
+    // ── Network canvas animation ──
+    (function() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W, H, nodes = [];
+
+      function resize() {
+        W = canvas.width = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+
+      function initNodes() {
+        nodes = [];
+        const count = window.innerWidth < 768 ? 28 : 50;
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - .5) * .22,
+            vy: (Math.random() - .5) * .22,
+            r: Math.random() * 1.5 + .6
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        // Move
+        nodes.forEach(n => {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+        });
+        // Lines
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 130) {
+              ctx.strokeStyle = `rgba(59,130,246,${(1 - d / 130) * .1})`;
+              ctx.lineWidth = .4;
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        // Dots
+        nodes.forEach(n => {
+          ctx.fillStyle = 'rgba(59,130,246,0.28)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize(); initNodes(); draw();
+      window.addEventListener('resize', () => { resize(); initNodes(); });
+    })();
+
+    // ── Scroll reveal ──
+    (function() {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => obs.observe(el));
+    })();
+
+    // ── Architecture signal text rotation ──
+    (function() {
+      const msgs = [
+        'Consensus signals initializing…',
+        'Research nodes forming…',
+        'Early contributors joining…',
+        'Framework under active development…',
+        'Coordination model — architecture defined…',
+        'Institutional dialogue — initiating…'
+      ];
+      const el = document.getElementById('signalText');
+      if (!el) return;
+      let i = 0;
+      setInterval(() => {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          i = (i + 1) % msgs.length;
+          el.textContent = msgs[i];
+          el.style.opacity = '1';
+        }, 400);
+      }, 3000);
+      el.style.transition = 'opacity .4s';
+    })();
+
+    // ── Smooth scroll for nav links ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Contact form: AJAX submit via Formspree ──
+    (function() {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      if (!form || !success) return;
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Basic validation
+        const name  = form.name.value.trim();
+        const email = form.email.value.trim();
+        const role  = form.role.value;
+        const why   = form.why.value.trim();
+
+        if (!name || !email || !role || !why) {
+          alert('Please fill in all fields.');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+
+        const btn = form.querySelector('.form-submit');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+
+        try {
+          const resp = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, role, why })
+          });
+
+          if (resp.ok) {
+            form.style.display = 'none';
+            success.style.display = 'block';
+          } else {
+            // Fallback to mailto if Formspree not configured
+            window.location.href =
+              `mailto:ETHOScontact@yandex.ru?subject=ETHOS%20Collaboration%20Request&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0ARole:%20${encodeURIComponent(role)}%0AWhy:%20${encodeURIComponent(why)}`;
+          }
+        } catch {
+          // Network error fallback — open mailto
+          window.location.href =
+            `mailto:ETHOScontact@yandex.ru?subject=ETHOS%20Collaboration%20Request&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0ARole:%20${encodeURIComponent(role)}%0AWhy:%20${encodeURIComponent(why)}`;
+        }
+
+        btn.textContent = 'Submit →';
+        btn.disabled = false;
+      });
+    })();
+  </script>
+
+</body>
+</html>

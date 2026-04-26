@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Alignment Coordination Problem — ETHOS Thesis</title>
+  <meta name="description" content="A working thesis on why AGI requires a missing infrastructure layer — and what that layer must be." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+
+    :root {
+      --bg: #07090F; --surface: #0C0F1A;
+      --blue: #3B82F6; --blue-dim: rgba(59,130,246,0.1);
+      --txt: #E6EAF2; --txt2: #9CA3AF;
+      --bdr: rgba(255,255,255,0.07); --bdr-blue: rgba(59,130,246,0.22);
+    }
+
+    body {
+      background: var(--bg); color: var(--txt);
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem; border-bottom: 1px solid var(--bdr);
+      background: rgba(7,9,15,.92); backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .9rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; text-decoration: none; color: var(--txt);
+    }
+    .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+    .nav-back { font-size: .8rem; color: var(--txt2); text-decoration: none; transition: color .2s; }
+    .nav-back:hover { color: var(--txt); }
+
+    main { max-width: 720px; margin: 0 auto; padding: 8rem 2rem 6rem; }
+
+    .doc-meta {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 2rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .doc-meta::before { content: ''; width: 18px; height: 1px; background: var(--blue); }
+
+    h1 {
+      font-size: clamp(2rem,4vw,3rem); font-weight: 600;
+      line-height: 1.1; letter-spacing: -.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--blue); }
+
+    .abstract {
+      font-size: .95rem; color: var(--txt2); line-height: 1.85;
+      border-left: 2px solid var(--blue); padding-left: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .thesis-section { margin-bottom: 3.5rem; }
+    .section-num {
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--blue); display: block; margin-bottom: 1rem;
+      padding-top: 2rem; border-top: 1px solid var(--bdr); font-weight: 500;
+    }
+    h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; }
+    p { font-size: .95rem; color: var(--txt2); line-height: 1.9; margin-bottom: 1rem; }
+    p em { color: var(--txt); font-style: normal; font-weight: 500; }
+
+    .wip {
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--txt2); text-align: center; padding: 2rem;
+      border: 1px solid var(--bdr); margin-top: 3rem; opacity: .5;
+    }
+
+    footer {
+      background: var(--surface); border-top: 1px solid var(--bdr);
+      padding: 1.75rem 2rem; text-align: center;
+      font-size: .75rem; color: var(--txt2);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="nav-dot"></span>ETHOS
+    </a>
+    <a href="index.html" class="nav-back">← Back to ETHOS</a>
+  </nav>
+
+  <main>
+    <div class="doc-meta">ETHOS · Working Paper · Draft 0.1 · 2025</div>
+
+    <h1>The <em>Alignment</em><br>Coordination Problem</h1>
+
+    <p class="abstract">
+      A working thesis on why AGI requires a missing infrastructure layer —
+      and what that layer must be. This document is actively being developed.
+      It represents the founding intellectual framework of the ETHOS initiative.
+    </p>
+
+    <div class="thesis-section">
+      <span class="section-num">I. The Observation</span>
+      <h2>Every system of significant scale has required a coordination layer.</h2>
+      <p>The internet required TCP/IP. Financial markets required clearing infrastructure. Democratic governance required constitutional frameworks. Each of these coordination layers preceded large-scale adoption — not followed it.</p>
+      <p><em>Artificial general intelligence is the first civilization-scale system being deployed without a corresponding coordination layer.</em> This is not an oversight. It is a gap waiting to be filled.</p>
+    </div>
+
+    <div class="thesis-section">
+      <span class="section-num">II. The Coordination Problem</span>
+      <h2>Alignment is commonly framed as a technical challenge. This framing is incomplete.</h2>
+      <p>The technical question — how do we ensure AI systems do what we want? — is real. But the deeper problem is coordinative: <em>whose values, aggregated how, expressed in what form, updated on what cadence?</em></p>
+      <p>Current alignment approaches rely on small groups of annotators, internal corporate policies, and static preference data. This is not a solution. It is a placeholder — one that becomes increasingly dangerous as systems become more capable.</p>
+      <p>Humanity has never built a mechanism to express its values as infrastructure. ETHOS proposes that this mechanism is now necessary — and buildable.</p>
+    </div>
+
+    <div class="thesis-section">
+      <span class="section-num">III. The ETHOS Layer Hypothesis</span>
+      <h2>A living alignment infrastructure layer is possible — and necessary.</h2>
+      <p>We hypothesize that a <em>living alignment infrastructure layer</em> — a system that continuously collects, aggregates, and makes queryable the ethical preferences of human populations — can serve as the coordination substrate that AGI development currently lacks.</p>
+      <p>Such a layer would not impose values. It would make them legible. It would not replace human judgment. It would encode it, at scale, in real time, across cultures.</p>
+      <p><em>ETHOS is the initiation of that layer.</em></p>
+    </div>
+
+    <div class="thesis-section">
+      <span class="section-num">IV. Why Now</span>
+      <h2>Three converging forces make this the moment.</h2>
+      <p>First: AGI timelines are compressing faster than governance can respond. The window to establish alignment infrastructure before AGI arrives is measured in years, not decades.</p>
+      <p>Second: regulatory frameworks worldwide are demanding demonstrable alignment without a standard to measure against. The demand exists. The supply does not.</p>
+      <p>Third: high-quality human preference data is approaching exhaustion. <em>The only sustainable path is a living, continuously updated signal stream.</em> ETHOS builds that stream.</p>
+    </div>
+
+    <div class="thesis-section">
+      <span class="section-num">V. The Architecture</span>
+      <h2>Human Populations → ETHOS Consensus Layer → AI Training Pipelines → Deployed AGI Systems</h2>
+      <p>The ETHOS Layer sits between humanity and AI systems — not as a filter, but as a living reference. Every model that integrates the ETHOS Layer can query real human values at training time, at inference time, and at deployment.</p>
+      <p>This is not a product. <em>This is protocol infrastructure.</em> The distinction matters.</p>
+    </div>
+
+    <div class="wip">
+      ⬡ &nbsp; Document under active development &nbsp;·&nbsp; Further sections forthcoming &nbsp;·&nbsp; <a href="mailto:ETHOScontact@yandex.ru">ETHOScontact@yandex.ru</a>
+    </div>
+  </main>
+
+  <footer>
+    ETHOS — Independent Alignment Research Initiative &nbsp;·&nbsp;
+    <a href="mailto:ETHOScontact@yandex.ru">ETHOScontact@yandex.ru</a>
+  </footer>
+
+</body>
+</html>
